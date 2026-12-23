@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 1.0.12
+
+- Target Retail 12.1.7 (interface 120107); validated with mock regression tests, not in-game. Update existing Classic client interface values to their current builds.
+- Label submitted sale proceeds and session totals as estimates, not confirmed vendor income.
+- Include the existing repository license and exclude development tests from the runtime package.
+
 ## 1.0.11
 
 - Declares support for WoW Forever 1.60.1 and handles the Forever edition of Zygor when it loads after login.

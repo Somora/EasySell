@@ -18,7 +18,7 @@ local function PrintStatus()
 end
 
 local function PrintSession()
-    ES.Print("Session total: " .. GetCoinTextureString(ES.sessionTotal or 0) .. ".")
+    ES.Print("Estimated session total: " .. GetCoinTextureString(ES.sessionTotal or 0) .. ".")
 end
 
 local function RefreshOptions()

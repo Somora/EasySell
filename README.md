@@ -2,7 +2,7 @@
 
 **EasySell** is a lightweight World of Warcraft addon that automatically sells vendor trash when you open a merchant. It pairs neatly with **EasyDelete**: EasyDelete clears deletion friction, EasySell clears bag clutter.
 
-Current release: `1.0.11`
+Addon version: `1.0.12`
 
 ---
 
@@ -14,7 +14,7 @@ Current release: `1.0.11`
 - Whitelist specific items so they are never automatically sold
 - Drag items into the Whitelist options tab to protect them quickly
 - Shows a clear gold summary after selling
-- Tracks the total gold earned during your current login session
+- Tracks estimated proceeds from sale requests during your current login session
 - Protects soulbound items above grey quality by default
 - Preview what EasySell would sell before opening up broader rarity thresholds
 - Choose EasySell, ElvUI, or Zygor as the active auto-sell provider
@@ -39,7 +39,7 @@ Current release: `1.0.11`
 | `/esell provider elvui` | Let ElvUI handle automatic grey selling |
 | `/esell provider zygor` | Let Zygor handle automatic grey selling |
 | `/esell preview` | Show what would be sold without selling anything |
-| `/esell session` | Show the total gold earned this login session |
+| `/esell session` | Show estimated proceeds from this login session |
 | `/esell options` | Open the EasySell options menu |
 | `/esell profile` | Toggle account-wide or per-character settings |
 | `/esell soulbound` | Toggle protection for soulbound items above grey |

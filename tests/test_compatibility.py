@@ -10,7 +10,7 @@ TOC = (ROOT / "EasySell.toc").read_text().splitlines()
 MODULES = [line.strip() for line in TOC
            if line.strip().endswith(".lua")]
 interfaces = next(line.split(":", 1)[1] for line in TOC if line.startswith("## Interface:"))
-assert {120105, 16001} <= {int(version) for version in interfaces.split(",")}
+assert {120107, 16001} <= {int(version) for version in interfaces.split(",")}
 
 for client in ("retail", "forever", "classic"):
     lua = LuaRuntime(unpack_returned_tuples=True)

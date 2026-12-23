@@ -1,7 +1,7 @@
 local ES = EasySell
 ES:InitializeDatabase()
 ES:RefreshOptions()
-assert(ES.generalPanel.sessionText.text == "Session total: 0 copper")
+assert(ES.generalPanel.sessionText.text == "Estimated session total: 0 copper")
 ES:OpenOptions()
 assert(TEST_OPEN_CATEGORY == (TEST_CLIENT ~= "classic" and 35 or ES.optionsPanel))
 
@@ -11,7 +11,7 @@ ES:PrintPreview()
 ES:SellMatchingItems()
 assert(#TEST_SOLD == 1 and ES.sessionTotal == 24)
 SlashCmdList.EASYSELL("session")
-assert(string.find(TEST_MESSAGES[#TEST_MESSAGES], "Session total: 24 copper.", 1, true))
+assert(string.find(TEST_MESSAGES[#TEST_MESSAGES], "Estimated session total: 24 copper.", 1, true))
 
 ES:SetWhitelisted(100, true)
 assert(#ES:GetMatchingItems() == 0)

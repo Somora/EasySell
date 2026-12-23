@@ -1,6 +1,6 @@
-## Interface: 120105, 16001
+## Interface: 120107, 16001
 ## Title: Somora's EasySell
-## Version: 1.0.11
+## Version: 1.0.12
 ## Author: Somora
 ## Notes: Automatically sells vendor trash and optional item rarities at merchants.
 ## SavedVariables: EasySellDB

@@ -57,7 +57,7 @@ function ES:SellMatchingItems()
         isSelling = false
         if submittedItems > 0 then
             ES.sessionTotal = (ES.sessionTotal or 0) + submittedMoney
-            ES.Print("Sold items for " .. GetCoinTextureString(submittedMoney) .. ".")
+            ES.Print("Sale requests submitted; estimated proceeds: " .. GetCoinTextureString(submittedMoney) .. ".")
 
             if ES.RefreshOptions then
                 ES:RefreshOptions()
