@@ -2,7 +2,7 @@
 
 **EasySell** is a lightweight World of Warcraft addon that automatically sells vendor trash when you open a merchant. It pairs neatly with **EasyDelete**: EasyDelete clears deletion friction, EasySell clears bag clutter.
 
-Addon version: `1.0.12`
+Addon version: `1.1.0`
 
 ---
 
@@ -14,9 +14,9 @@ Addon version: `1.0.12`
 - Whitelist specific items so they are never automatically sold
 - Drag items into the Whitelist options tab to protect them quickly
 - Shows a clear gold summary after selling
-- Tracks estimated proceeds from sale requests during your current login session
+- Tracks confirmed sale proceeds during your current login session
 - Protects soulbound items above grey quality by default
-- Preview what EasySell would sell before opening up broader rarity thresholds
+- Preview and manually select what EasySell would sell before opening up broader rarity thresholds
 - Choose EasySell, ElvUI, or Zygor as the active auto-sell provider
 - Detects provider drift when ElvUI or Zygor auto-sell settings are changed outside EasySell
 - Uses a rarity dropdown in the options menu
@@ -38,8 +38,8 @@ Addon version: `1.0.12`
 | `/esell provider easysell` | Let EasySell handle automatic selling |
 | `/esell provider elvui` | Let ElvUI handle automatic grey selling |
 | `/esell provider zygor` | Let Zygor handle automatic grey selling |
-| `/esell preview` | Show what would be sold without selling anything |
-| `/esell session` | Show estimated proceeds from this login session |
+| `/esell preview` | Open a selectable graphical sale preview (no automatic sale) |
+| `/esell session` | Show confirmed proceeds from this login session |
 | `/esell options` | Open the EasySell options menu |
 | `/esell profile` | Toggle account-wide or per-character settings |
 | `/esell soulbound` | Toggle protection for soulbound items above grey |
@@ -89,3 +89,34 @@ Install **EasySell** through the CurseForge app for your WoW client. The app wil
 ## License
 
 This addon is released under the GPL-3.0 License.
+
+### Confirmed selling and graphical preview
+
+`/esell preview` or the options Preview button opens a paginated, list of eligible stacks with per-stack checkboxes and expected vendor
+value. Nothing is selected by default; select or deselect stacks and click
+**Sell selected** at a vendor. Keep automatic selling disabled if you want to
+review before any sale. Changes to items, slots, quantities, prices or rules
+invalidate the affected queue; refresh and review again. The same sequential
+sale engine is used for automatic sales. Each request must be confirmed by an
+exact carried stack-count decrease and matching money increase before another
+is sent. No blind retries; if a result is ambiguous, verify the bags and vendor
+buyback list before another visit. `/esell session` reports only confirmed sales,
+not necessarily all proceeds if concurrent changes occur.
+
+### Coordinated vendor visits (optional)
+
+When current versions of the Easy vendor addons are installed together, use
+`/evendor on` with the merchant closed to coordinate their automatic actions:
+EasySell, then EasyAutoRepair, then EasyRestock. `/evendor off` restores each
+addon's independent behavior. The command updates the settings of loaded
+participants only; repeat after installing a previously absent addon or on
+another character if needed. Coordination is off by default, does not enable
+any individual addon's automatic mode, and requires no additional library.
+It skips missing or disabled participants, stops on unconfirmed transactions,
+uncertain external providers, combat or merchant close, and prints one summary
+of confirmed proceeds and costs (including guild repair separately).
+An older installed Easy vendor addon or an unknown/active ElvUI or Zygor vendor
+provider prevents coordinated automatic actions; choose the appropriate
+internal providers or disable coordination. Other unrelated addon/player
+activity can still make attribution uncertain. Review any stopped transaction
+in-game rather than retrying blindly. Lua mocks are not live UI/taint tests.

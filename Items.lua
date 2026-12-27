@@ -17,6 +17,7 @@ local type = type
 local ITEM_CLASS_WEAPON = LE_ITEM_CLASS_WEAPON or (Enum and Enum.ItemClass and Enum.ItemClass.Weapon) or 2
 local ITEM_CLASS_ARMOR = LE_ITEM_CLASS_ARMOR or (Enum and Enum.ItemClass and Enum.ItemClass.Armor) or 4
 local tooltip
+local function ordinary(v) return not issecretvalue or not issecretvalue(v) end
 
 function ES:GetItemIDFromLink(link)
     if type(link) ~= "string" then
@@ -90,10 +91,12 @@ end
 local function GetBagItemInfo(bag, slot)
     if C_Container and C_Container.GetContainerItemInfo then
         local info = C_Container.GetContainerItemInfo(bag, slot)
+        if not ordinary(info) then return nil,nil,nil,nil,nil,true end
         if not info then
             return
         end
 
+        if not ordinary(info) or not ordinary(info.hyperlink) or not ordinary(info.stackCount) or not ordinary(info.quality) or not ordinary(info.isLocked) or not ordinary(info.hasNoValue) then return nil,nil,nil,nil,nil,true end
         return info.hyperlink, info.stackCount or 1, info.quality, info.isLocked, info.hasNoValue
     end
 
@@ -103,6 +106,7 @@ local function GetBagItemInfo(bag, slot)
 
     local _, count, locked, quality, _, _, link, _, noValue = GetContainerItemInfo(bag, slot)
 
+    if not ordinary(link) or not ordinary(count) or not ordinary(quality) or not ordinary(locked) or not ordinary(noValue) then return nil,nil,nil,nil,nil,true end
     if not link and GetContainerItemLink then
         link = GetContainerItemLink(bag, slot)
     end
@@ -136,6 +140,7 @@ local function GetItemValue(link)
 
     local _, _, quality, _, _, _, _, _, equipLoc, _, sellPrice, classID, _, bindType = GetItemInfo(link)
 
+    if not ordinary(quality) or not ordinary(sellPrice) or not ordinary(bindType) or not ordinary(classID) or not ordinary(equipLoc) then return nil,0 end
     return quality, sellPrice or 0, bindType, classID, equipLoc
 end
 
@@ -200,7 +205,7 @@ function ES:GetMatchingItems()
         for slot = 1, GetBagSlots(bag) do
             local link, count, bagQuality, locked, noValue = GetBagItemInfo(bag, slot)
 
-            if link and not locked and not noValue then
+            if ordinary(link) and type(link)=="string" and type(count)=="number" and count>=1 and count==math.floor(count) and not locked and not noValue then
                 local itemQuality, sellPrice, bindType, classID, equipLoc = GetItemValue(link)
                 local itemID = self:GetItemIDFromLink(link)
                 itemQuality = itemQuality or bagQuality
@@ -222,4 +227,22 @@ function ES:GetMatchingItems()
     end
 
     return matches, totalMoney, totalItems
+end
+
+-- Confirm exact hyperlink quantities across all ordinary bags, not just slots.
+-- Unknown/secret slot data makes attribution impossible, so stop rather than guess.
+function ES:CountExactLink(wanted)
+    local total=0
+    for bag=0,(NUM_BAG_SLOTS or 4) do
+        for slot=1,GetBagSlots(bag) do
+            local link,count,_,_,_,unknown=GetBagItemInfo(bag,slot)
+            if unknown then return nil end
+            if issecretvalue and (issecretvalue(link) or issecretvalue(count)) then return nil end
+            if link==wanted then
+                if type(count)~="number" or count<1 or count~=math.floor(count) then return nil end
+                total=total+count
+            end
+        end
+    end
+    return total
 end

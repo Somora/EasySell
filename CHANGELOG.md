@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 1.1.0
+
+- Serial, revalidated per-stack selling; count and exact gold confirmation before subsequent requests.
+- Graphical sale preview with explicit per-stack selection, pagination and confirmed session totals.
+- Optional coordinated vendor visits with EasyAutoRepair and EasyRestock; defaults unchanged.
+- Lua 5.1 mock regressions; real game-client layout and secure execution not verified.
+
 ## Version 1.0.12
 
 - Target Retail 12.1.7 (interface 120107); validated with mock regression tests, not in-game. Update existing Classic client interface values to their current builds.

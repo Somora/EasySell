@@ -172,7 +172,7 @@ function ES:RefreshOptions()
         if UIDropDownMenu_SetText and self.generalPanel.rarityDropDown then
             UIDropDownMenu_SetText(self.generalPanel.rarityDropDown, "Sell up to: " .. self:GetMaxQualityLabel())
         end
-        self.generalPanel.sessionText:SetText("Estimated session total: " .. GetCoinTextureString(self.sessionTotal or 0))
+        self.generalPanel.sessionText:SetText("Confirmed session total: " .. GetCoinTextureString(self.sessionTotal or 0))
     end
 
     if self.whitelistPanel then
@@ -299,13 +299,13 @@ local rarityDropDownButton = _G.EasySellRarityDropDownButton or mainPanel.rarity
 if rarityDropDownButton and rarityDropDownButton.HookScript then
     rarityDropDownButton:HookScript("OnClick", function()
         if IsShiftKeyDown and IsShiftKeyDown() then
-            ES:PrintPreview()
+            ES:OpenSalePreview()
         end
     end)
 else
     mainPanel.rarityDropDown:SetScript("OnMouseUp", function(_, button)
         if button == "LeftButton" and IsShiftKeyDown and IsShiftKeyDown() then
-            ES:PrintPreview()
+            ES:OpenSalePreview()
         end
     end)
 end
@@ -313,7 +313,7 @@ end
 mainPanel.previewButton = CreateButton(mainPanel, "Preview", 90)
 mainPanel.previewButton:SetPoint("LEFT", mainPanel.rarityDropDown, "RIGHT", -8, 2)
 mainPanel.previewButton:SetScript("OnClick", function()
-    ES:PrintPreview()
+    ES:OpenSalePreview()
 end)
 
 mainPanel.soulboundCheck = CreateCheckButton(mainPanel)
@@ -330,7 +330,7 @@ mainPanel.unboundCheck:SetScript("OnClick", function(self)
     ES:GetDB().sellUnboundEquipment = self:GetChecked()
 end)
 
-mainPanel.sessionText = CreateText(mainPanel, "Estimated session total: 0", "GameFontHighlight")
+mainPanel.sessionText = CreateText(mainPanel, "Confirmed session total: 0", "GameFontHighlight")
 mainPanel.sessionText:SetPoint("TOPLEFT", mainPanel.unboundCheck, "BOTTOMLEFT", 2, -16)
 
 mainPanel.whitelistHint = CreateText(mainPanel, "Use the Whitelist tab to protect specific items from automatic selling.", "GameFontDisableSmall")

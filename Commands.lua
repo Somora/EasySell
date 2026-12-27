@@ -18,7 +18,7 @@ local function PrintStatus()
 end
 
 local function PrintSession()
-    ES.Print("Estimated session total: " .. GetCoinTextureString(ES.sessionTotal or 0) .. ".")
+    ES.Print("Confirmed session total: " .. GetCoinTextureString(ES.sessionTotal or 0) .. ".")
 end
 
 local function RefreshOptions()
@@ -51,7 +51,7 @@ SlashCmdList.EASYSELL = function(msg)
     elseif msg == "session" then
         PrintSession()
     elseif msg == "preview" then
-        ES:PrintPreview()
+        ES:OpenSalePreview()
     elseif msg == "help" then
         ES.Print("Usage: /esell, /esell on/off, /esell status, /esell provider easysell/elvui/zygor, /esell preview, /esell session, /esell options, /esell profile, /esell soulbound, /esell unbound, /esell poor/common/uncommon/rare/epic, /esell keep [item], /esell keep cursor, or /esell unkeep [item].")
     elseif msg == "options" or msg == "config" then

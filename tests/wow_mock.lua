@@ -71,6 +71,8 @@ TEST_ITEMS = {
     [103] = {quality = 2, price = 100, count = 1, class = 7, equip = "", bound = false},
 }
 TEST_BAGS = {100, 101, 102, 103}
+TEST_MONEY=1000
+function GetMoney() return TEST_MONEY end
 local function info(link)
     local id = tonumber(link) or tonumber(string.match(link, "item:(%d+)"))
     local item = TEST_ITEMS[id]
@@ -89,6 +91,10 @@ end
 local function use(bag, slot)
     if TEST_USE_ERROR then error("simulated use failure") end
     TEST_SOLD[#TEST_SOLD + 1] = {bag, slot}
+    if not TEST_NO_CONFIRM then
+        local id=TEST_BAGS[slot]; local item=TEST_ITEMS[id]
+        if item then TEST_MONEY=TEST_MONEY+item.count*item.price;TEST_BAGS[slot]=false end
+    end
     if TEST_CLOSE_MERCHANT then MerchantFrame:Hide() end
 end
 local function money(value) return tostring(value) .. " copper" end
